@@ -1,17 +1,32 @@
 import random
 import pyttsx3
 
-engine = pyttsx3.init()
+_engine = None
+
+# def text_to_speech(text):
+#     global _engine
+#     if _engine is None:
+#         _engine = pyttsx3.init()
+#     else:
+#         try:
+#             _engine.stop()  # clear any stale queue/state between calls
+#         except Exception:
+#             # if the driver is wedged after a previous run, re-init a fresh engine
+#             _engine = pyttsx3.init()
+#     _engine.say(text)
+#     _engine.runAndWait()
 
 def text_to_speech(text):
+    engine = pyttsx3.init()
     engine.say(text)
     engine.runAndWait()
+    engine.stop()
 
 def get_random_word(stage):
-    words_stage_1 = ['cat', 'dog', 'fish', 'ball', 'tree']
-    words_stage_2 = ['apple', 'house', 'river', 'chair', 'flower']
-    words_stage_3 = ['elephant', 'dinosaur', 'umbrella', 'computer', 'building']
-    
+    words_stage_1 = ['cat', 'dog', 'fish', 'ball', 'tree', 'fan', 'mug', 'hat', 'pen', 'book', 'room', 'car', 'bus', 'train', 'plan', 'ship', 'bike', 'cycle']
+    words_stage_2 = ['apple', 'house', 'river', 'chair', 'flower', 'broom', 'floor', 'window', 'table', 'chair', 'train', 'plane', 'shape', 'cycle', 'plane']
+    words_stage_3 = ['village', 'teacher', 'uniform', 'animals', 'bicycle', 'sandals', 'peanuts', 'cassava', 'harvest', 'fishing', 'morning', 'brother', 'rainfall', 'football', 'plantain', 'library', 'notebook', 'station', 'airport', 'markets']
+
     if stage == 1:
         return random.choice(words_stage_1)
     elif stage == 2:
